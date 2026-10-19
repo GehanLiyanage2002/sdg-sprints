@@ -1,7 +1,7 @@
 function setup() {
   // Run this function manually once in the Apps Script editor 
   // to trigger the Google Drive authorization popup for WRITE access.
-  var folder = DriveApp.getFolderById("186S2aOatocyB5U-jnsX9ESWVsH6AzHgN");
+  var folder = DriveApp.getFolderById("1dPof5hFca66fxk9bJmllCxWr3yqJIBKj");
   var dummy = folder.createFile("test_auth.txt", "test");
   dummy.setTrashed(true); // Clean it up immediately
 }
@@ -11,7 +11,7 @@ function doPost(e) {
     var data = JSON.parse(e.postData.contents);
     
     // The Google Drive folder ID provided
-    var folderId = "186S2aOatocyB5U-jnsX9ESWVsH6AzHgN"; 
+    var folderId = data.folderId || "1dPof5hFca66fxk9bJmllCxWr3yqJIBKj"; 
     var folder = DriveApp.getFolderById(folderId);
     
     var contentType = data.mimeType || "application/octet-stream";

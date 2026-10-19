@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbww1D_GGiC5B8zVLeXs8zwZQHgpVHhzMqFJimF6BC62kmtXMcqEX3Vrp9lgNe_vn4YEew/exec"; 
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwMffePlMJ8I-pSq20W8sItOkKqMrVb-F5qqRUnVVDGeWk_bbC4ukr6h4FgrZZBg8Nr/exec"; 
 
 const ALLOWED_EMAILS = [
   "hhadithya34@gmail.com",
@@ -69,8 +69,8 @@ export default function SubmissionPage() {
 
   const [isValidEmail, setIsValidEmail] = useState(false);
 
-  // Auto-close on Oct 15, 2026 at 11:59 AM (+05:30)
-  const isClosed = new Date() > new Date('2026-10-15T11:59:00+05:30');
+  // Auto-close on Oct 29, 2026 at 11:59 PM (+05:30)
+  const isClosed = new Date() > new Date('2026-10-29T23:59:00+05:30');
 
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
@@ -95,7 +95,7 @@ export default function SubmissionPage() {
     e.preventDefault();
     setSubmitError('');
 
-    if (new Date() > new Date('2026-10-15T11:59:00+05:30')) {
+    if (new Date() > new Date('2026-10-29T23:59:00+05:30')) {
       setSubmitError('The submission portal has closed.');
       return;
     }
@@ -111,7 +111,7 @@ export default function SubmissionPage() {
     const trimmedEmail = emailValue.toString().trim().toLowerCase();
 
     if (!ALLOWED_EMAILS.map(em => em.toLowerCase()).includes(trimmedEmail)) {
-      setSubmitError('Unauthorized: Only registered team leader emails are allowed to submit the validation template.');
+      setSubmitError('Unauthorized: Only registered team leader emails are allowed to submit the Solution Concept Deck.');
       return;
     }
 
@@ -125,8 +125,9 @@ export default function SubmissionPage() {
       const base64Data = await toBase64(file);
       
       const payload = {
+        folderId: "1dPof5hFca66fxk9bJmllCxWr3yqJIBKj",
         fileName: file.name,
-        mimeType: file.type,
+        mimeType: file.type || "application/octet-stream",
         base64: base64Data
       };
 
@@ -171,13 +172,13 @@ export default function SubmissionPage() {
       {/* Header */}
       <div className="max-w-7xl mx-auto px-6 mb-16 text-center animate-fade-in-down">
         <span className="inline-block px-4 py-1.5 rounded-full bg-white dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 font-bold text-sm tracking-widest uppercase mb-4 shadow-sm border border-slate-200 dark:border-rose-800/50">
-          SDG Solutions Challenge
+          SDG Sprints 2026
         </span>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight drop-shadow-sm mb-4">
-          Problem <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-pink-500">Validation</span>
+          Solution <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-pink-500">Concept Deck</span>
         </h1>
         <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">
-          Submit your team's problem validation report template. Only registered team leaders are allowed to submit.
+          Submit your team's SDG Sprints 2026 Solution Concept Deck. Only registered team leaders are allowed to submit.
         </p>
       </div>
 
@@ -189,7 +190,7 @@ export default function SubmissionPage() {
             </div>
             <h3 className="text-3xl md:text-4xl font-black text-slate-800 dark:text-white mb-4 tracking-tight">Submissions Closed</h3>
             <p className="text-lg text-slate-600 dark:text-slate-300 max-w-md mx-auto mb-8 leading-relaxed">
-              The template submission portal is now closed. Thank you to all the teams who submitted their problem validation reports!
+              The Solution Concept Deck submission portal is now closed. Thank you to all the teams who submitted their concept decks!
             </p>
           </div>
         ) : submitSuccess ? (
@@ -199,7 +200,7 @@ export default function SubmissionPage() {
             </div>
             <h3 className="text-3xl md:text-4xl font-black text-slate-800 dark:text-white mb-4 tracking-tight">Upload Successful!</h3>
             <p className="text-lg text-slate-600 dark:text-slate-300 max-w-md mx-auto mb-8 leading-relaxed">
-              Your problem validation report has been securely uploaded to our repository. Thank you.
+              Your Solution Concept Deck has been securely uploaded to our repository. Thank you.
             </p>
             <button 
               onClick={() => { 
@@ -210,7 +211,7 @@ export default function SubmissionPage() {
               }} 
               className="px-8 py-3 bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-white font-bold rounded-xl transition-colors"
             >
-              Submit Another Report
+              Submit Another Deck
             </button>
           </div>
         ) : (
@@ -221,7 +222,7 @@ export default function SubmissionPage() {
                 Important Notice
               </h3>
               <p className="text-sm text-rose-700 dark:text-rose-400">
-                Team registration has successfully concluded. This portal is strictly for registered team leaders to submit their Problem Validation Template. Please use the exact email address you used during registration. Portal closes on <strong>October 15, 2026 at 11:59 AM</strong>.
+                Team registration has successfully concluded. This portal is strictly for registered team leaders to submit their <strong>SDG Sprints 2026 Solution Concept Deck</strong>. Please use the exact email address you used during registration. Portal closes on <strong>October 29, 2026 at 11:59 PM</strong>.
               </p>
             </div>
 
@@ -255,7 +256,7 @@ export default function SubmissionPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Upload Validation Template *</label>
+                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Upload Solution Concept Deck *</label>
                 <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-300 dark:border-white/20 border-dashed rounded-xl hover:border-rose-400 dark:hover:border-rose-500 transition-colors bg-slate-50 dark:bg-black/30 relative">
                   <div className="space-y-1 text-center relative z-10">
                     <svg className="mx-auto h-12 w-12 text-slate-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
@@ -264,12 +265,12 @@ export default function SubmissionPage() {
                     <div className="flex justify-center text-sm text-slate-600 dark:text-slate-400 mt-2">
                       <label htmlFor="file-upload" className="relative cursor-pointer bg-transparent rounded-md font-medium text-rose-600 dark:text-rose-400 hover:text-rose-500 focus-within:outline-none">
                         <span>Upload a file</span>
-                        <input id="file-upload" name="file-upload" type="file" className="sr-only" onChange={handleFileChange} accept=".pdf,.doc,.docx,.ppt,.pptx" required />
+                        <input id="file-upload" name="file-upload" type="file" className="sr-only" onChange={handleFileChange} required />
                       </label>
                       <p className="pl-1">or drag and drop</p>
                     </div>
                     <p className="text-xs text-slate-500">
-                      PDF, DOCX up to 10MB
+                      PPTX, PDF, DOCX, or any formal file format
                     </p>
                   </div>
                 </div>
@@ -300,7 +301,7 @@ export default function SubmissionPage() {
                 ) : (
                   <>
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
-                    Submit Validation Report
+                    Submit Solution Concept Deck
                   </>
                 )}
               </button>
